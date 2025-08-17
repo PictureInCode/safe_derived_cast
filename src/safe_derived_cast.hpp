@@ -11,7 +11,7 @@ template < class T, class U >
 T safe_derived_cast(U&& obj)
 {
 
-    using T_clear = detail::remove_all<T>::type;
+    using T_clear = typename detail::remove_all<T>::type;
 
     if constexpr(std::is_same<U,T>::value)
         return obj;
@@ -22,7 +22,7 @@ T safe_derived_cast(U&& obj)
     if constexpr(detail::is_not_polymorphic<U,T>::value)
         throw bad_derived_cast("class T is not a descendant of class U");
 
-    if (equal_typeid::is_equal_typeid<U, T_clear>(obj).value)
+    if (detail::is_equal_typeid<U, T_clear>(obj).value)
     {
         return reinterpret_cast<T>(obj);
     }

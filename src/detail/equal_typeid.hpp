@@ -2,6 +2,7 @@
 #define _EQUAL_TYPEID_HPP_
 
 #include <type_traits>
+#include <typeinfo>
 
 namespace detail
 {
@@ -20,9 +21,6 @@ namespace detail
                 value = typeid(U) == typeid(t);
             }
         }
-
-        constexpr explicit is_equal_typeid() : value(typeid(T) == typeid(U))
-        {}
 
         bool value = false;
     };
