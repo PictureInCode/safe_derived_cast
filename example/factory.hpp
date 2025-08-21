@@ -61,17 +61,18 @@ class Factory {
     switch(create_shape)
     {
       case Shapes_::circle_:
-      return new Circle();
-
+        return new Circle();
       case Shapes_::square_:
-      return new Square();
-
+        return new Square();
       case Shapes_::ellipse_:
-      return new Ellipse();
-
+        return new Ellipse();
       case Shapes_::rectangle_:
-      return new Rectangle();
+        return new Rectangle();
+      default:
+        return nullptr;
     }
+
+    
   }
 
 };
